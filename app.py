@@ -7,7 +7,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Get API key
-API_KEY = os.getenv("OPENROUTER_API_KEY")
+api_key = st.secrets.get(
+    "OPENROUTER_API_KEY",
+    os.getenv("OPENROUTER_API_KEY")
+)
 
 st.title("🤖 Normal AI Chatbot")
 
