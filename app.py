@@ -3,14 +3,17 @@ import requests
 import os
 from dotenv import load_dotenv
 
-# Load environment variables
 load_dotenv()
 
 # Get API key
-api_key = st.secrets.get(
-    "OPENROUTER_API_KEY",
-    os.getenv("OPENROUTER_API_KEY")
-)
+try:
+    api_key = st.secrets["OPENROUTER_API_KEY"]
+except (KeyError, FileNotFoundError):
+    api_key = os.getenv("OPENROUTER_API_KEY")
+
+if not api_key:
+    st.error("OpenRouter API key is missing!")
+    st.stop()
 
 st.title("🤖 Normal AI Chatbot")
 
